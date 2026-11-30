@@ -162,16 +162,16 @@ Detén el servidor con `Ctrl+C`.
 
 El repositorio incluye la colección exportada (formato v2.1) y un archivo de entorno opcional:
 
-- Colección: [postman/E-Commerce-Storefront-API.postman_collection.json](postman/E-Commerce-Storefront-API.postman_collection.json)
-- Entorno local (opcional): [postman/E-Commerce-Local.postman_environment.json](postman/E-Commerce-Local.postman_environment.json)
+- Colección: [postman/Coleccion-API-Tienda-E-Commerce.postman_collection.json](postman/Coleccion-API-Tienda-E-Commerce.postman_collection.json)
+- Entorno local (opcional): [postman/Entorno-Local-E-Commerce.postman_environment.json](postman/Entorno-Local-E-Commerce.postman_environment.json)
 
 Pasos de uso en Postman:
 
-1. Importa `postman/E-Commerce-Storefront-API.postman_collection.json` (y si lo deseas, `postman/E-Commerce-Local.postman_environment.json`).
-2. Verifica que la variable `baseUrl` sea `http://localhost:8080` y que el servidor `E-Commerce` esté ejecutándose.
-3. Ejecuta **`1. Clientes y Autenticación → Iniciar sesión y capturar JWT (POST /api/sesiones)`**. El script de prueba guarda automáticamente el JWT en la variable `jwtToken`.
+1. Importa `postman/Coleccion-API-Tienda-E-Commerce.postman_collection.json` (y si lo deseas, `postman/Entorno-Local-E-Commerce.postman_environment.json`).
+2. Verifica que la variable `urlBase` sea `http://localhost:8080` y que el servidor `E-Commerce` esté ejecutándose.
+3. Ejecuta **`1. Clientes y Autenticación → Iniciar sesión y capturar JWT (POST /api/sesiones)`**. El script de prueba guarda automáticamente el JWT en la variable `tokenJwt`.
 4. Ejecuta **`2. Catálogo y Reseñas → Listar productos activos (GET /api/productos)`** para capturar automáticamente un `productoId` activo.
-5. Ejecuta el resto de peticiones protegidas (`GET/PUT /api/perfil`, `POST /api/productos/{id}/resenias`, `POST /api/pedidos`, `GET /api/pedidos`, `GET /api/pedidos/{id}`): todas envían automáticamente el header `Authorization: Bearer {{jwtToken}}`.
+5. Ejecuta el resto de peticiones protegidas (`GET/PUT /api/perfil`, `POST /api/productos/{id}/resenias`, `POST /api/pedidos`, `GET /api/pedidos`, `GET /api/pedidos/{id}`): todas heredan la autenticación Bearer de la colección y envían automáticamente el header `Authorization: Bearer {{tokenJwt}}`.
 
 ## 6. Ejecutar las pruebas automatizadas
 
@@ -210,5 +210,5 @@ Deben aparecer `usuarios`, `productos`, `pedidos`, `detalles_pedido` y `resenias
 - **No aparece el botón para ejecutar en IntelliJ:** importa el `pom.xml` raíz como proyecto Maven y espera a que termine la sincronización.
 - **Access denied for user:** revisa usuario y contraseña en `E-Commerce/application-local.properties`, el nombre exacto del archivo y la carpeta de trabajo.
 - **No se puede conectar a la base:** confirma que el servicio MySQL esté iniciado y escuchando en `localhost:3306`.
-- **Puerto 8080 ocupado:** detén la otra instancia o agrega `server.port=8082` en `application-local.properties` (y actualiza `baseUrl` en Postman si corresponde; el puerto `8081` corresponde al panel administrativo).
-- **Error `401` al probar rutas protegidas en Postman:** ejecuta primero `POST /api/sesiones` para poblar `jwtToken`, o registra una cuenta activa si desactivaste la semilla inicial.
+- **Puerto 8080 ocupado:** detén la otra instancia o agrega `server.port=8082` en `application-local.properties` (y actualiza `urlBase` en Postman si corresponde; el puerto `8081` corresponde al panel administrativo).
+- **Error `401` al probar rutas protegidas en Postman:** ejecuta primero `POST /api/sesiones` para poblar `tokenJwt`, o registra una cuenta activa si desactivaste la semilla inicial.

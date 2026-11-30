@@ -1,18 +1,18 @@
 {
   "info": {
     "_postman_id": "a7f3c8e2-4b19-4c8d-9a1e-5c2d9f1a8b01",
-    "name": "E-Commerce Storefront API (Avance 3)",
-    "description": "Colección Postman v2.1 para probar todos los endpoints REST del storefront de E-Commerce (Spring Boot + JWT stateless).\n\nFlujo rápido de prueba:\n1. Ejecuta `Iniciar sesión y capturar JWT (POST /api/sesiones)` con el cliente demo (`cliente.demo@ecommerce.com` / `ClienteDemo123`). El script de prueba guarda automáticamente `jwtToken` en las variables de la colección (y en el entorno si está activo).\n2. Ejecuta `Listar productos activos (GET /api/productos)` para capturar automáticamente un `productoId` activo.\n3. Ejecuta las rutas protegidas (`GET/PUT /api/perfil`, `POST /api/productos/{id}/resenias`, `POST/GET /api/pedidos`, `GET /api/pedidos/{id}`), que envían automáticamente `Authorization: Bearer {{jwtToken}}`.",
+    "name": "API Tienda E-Commerce (Avance 3)",
+    "description": "Colección Postman v2.1 para probar todos los endpoints REST de la tienda (storefront) de E-Commerce (Spring Boot + JWT stateless).\n\nFlujo rápido de prueba:\n1. Ejecuta `Iniciar sesión y capturar JWT (POST /api/sesiones)` con el cliente demo (`cliente.demo@ecommerce.com` / `ClienteDemo123`). El script de prueba guarda automáticamente `tokenJwt` en las variables de la colección (y en el entorno si está activo).\n2. Ejecuta `Listar productos activos (GET /api/productos)` para capturar automáticamente un `productoId` activo.\n3. Ejecuta las rutas protegidas (`GET/PUT /api/perfil`, `POST /api/productos/{id}/resenias`, `POST/GET /api/pedidos`, `GET /api/pedidos/{id}`), que envían automáticamente `Authorization: Bearer {{tokenJwt}}`.\n\nAutenticación: la colección define autenticación Bearer `{{tokenJwt}}` a nivel global; las rutas protegidas la heredan y las rutas públicas usan `Sin autenticación`.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
-      "key": "baseUrl",
+      "key": "urlBase",
       "value": "http://localhost:8080",
       "type": "string"
     },
     {
-      "key": "jwtToken",
+      "key": "tokenJwt",
       "value": "",
       "type": "string"
     },
@@ -22,7 +22,7 @@
       "type": "string"
     },
     {
-      "key": "clientePassword",
+      "key": "clienteContrasenia",
       "value": "ClienteDemo123",
       "type": "string"
     },
@@ -87,9 +87,9 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/usuarios",
+              "raw": "{{urlBase}}/api/usuarios",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
@@ -119,9 +119,9 @@
                   "    pm.expect(json.usuario).to.not.have.property('contrasenia');",
                   "});",
                   "if (json.token) {",
-                  "    pm.collectionVariables.set('jwtToken', json.token);",
+                  "    pm.collectionVariables.set('tokenJwt', json.token);",
                   "    if (pm.environment && pm.environment.name) {",
-                  "        pm.environment.set('jwtToken', json.token);",
+                  "        pm.environment.set('tokenJwt', json.token);",
                   "    }",
                   "}"
                 ]
@@ -141,7 +141,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"{{clienteEmail}}\",\n  \"contrasenia\": \"{{clientePassword}}\"\n}",
+              "raw": "{\n  \"email\": \"{{clienteEmail}}\",\n  \"contrasenia\": \"{{clienteContrasenia}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -149,16 +149,16 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/sesiones",
+              "raw": "{{urlBase}}/api/sesiones",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
                 "sesiones"
               ]
             },
-            "description": "Endpoint público (noauth). Autentica al cliente activo y guarda automáticamente `json.token` en la variable `jwtToken` para las peticiones protegidas."
+            "description": "Endpoint público (noauth). Autentica al cliente activo y guarda automáticamente `json.token` en la variable `tokenJwt` para las peticiones protegidas."
           },
           "response": []
         },
@@ -185,29 +185,19 @@
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{jwtToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/perfil",
+              "raw": "{{urlBase}}/api/perfil",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
                 "perfil"
               ]
             },
-            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Devuelve el perfil del cliente autenticado."
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{tokenJwt}}`). Devuelve el perfil del cliente autenticado."
           },
           "response": []
         },
@@ -225,9 +215,9 @@
                   "const json = pm.response.json();",
                   "const nuevoToken = pm.response.headers.get('X-New-Token') || json.tokenRenovado;",
                   "if (nuevoToken) {",
-                  "    pm.collectionVariables.set('jwtToken', nuevoToken);",
+                  "    pm.collectionVariables.set('tokenJwt', nuevoToken);",
                   "    if (pm.environment && pm.environment.name) {",
-                  "        pm.environment.set('jwtToken', nuevoToken);",
+                  "        pm.environment.set('tokenJwt', nuevoToken);",
                   "    }",
                   "    if (json.email) {",
                   "        pm.collectionVariables.set('clienteEmail', json.email);",
@@ -241,16 +231,6 @@
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{jwtToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "PUT",
             "header": [
               {
@@ -268,16 +248,16 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/perfil",
+              "raw": "{{urlBase}}/api/perfil",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
                 "perfil"
               ]
             },
-            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Si el correo electrónico cambia, el servidor devuelve un JWT renovado en el header `X-New-Token` y en el campo `tokenRenovado`, que el script guarda automáticamente."
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{tokenJwt}}`). Si el correo electrónico cambia, el servidor devuelve un JWT renovado en el header `X-New-Token` y en el campo `tokenRenovado`, que el script guarda automáticamente."
           },
           "response": []
         }
@@ -318,9 +298,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/productos",
+              "raw": "{{urlBase}}/api/productos",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
@@ -354,9 +334,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/productos?nombre=Faros&precioMaximo=3000&orden=desc",
+              "raw": "{{urlBase}}/api/productos?nombre=Faros&precioMaximo=3000&orden=desc",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
@@ -409,9 +389,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/productos/{{productoId}}",
+              "raw": "{{urlBase}}/api/productos/{{productoId}}",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
@@ -451,9 +431,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/productos/{{productoId}}/resenias",
+              "raw": "{{urlBase}}/api/productos/{{productoId}}/resenias",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
@@ -488,16 +468,6 @@
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{jwtToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "POST",
             "header": [
               {
@@ -515,9 +485,9 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/productos/{{productoId}}/resenias",
+              "raw": "{{urlBase}}/api/productos/{{productoId}}/resenias",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
@@ -526,7 +496,7 @@
                 "resenias"
               ]
             },
-            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Publica una reseña asociada al producto y al cliente autenticado."
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{tokenJwt}}`). Publica una reseña asociada al producto y al cliente autenticado."
           },
           "response": []
         }
@@ -566,16 +536,6 @@
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{jwtToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "POST",
             "header": [
               {
@@ -593,16 +553,16 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/pedidos",
+              "raw": "{{urlBase}}/api/pedidos",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
                 "pedidos"
               ]
             },
-            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Valida stock en transacción con bloqueo pesimista, registra `precioUnitario` como snapshot, descuenta inventario y guarda el `id` del pedido creado en `pedidoId`."
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{tokenJwt}}`). Valida stock en transacción con bloqueo pesimista, registra `precioUnitario` como snapshot, descuenta inventario y guarda el `id` del pedido creado en `pedidoId`."
           },
           "response": []
         },
@@ -631,29 +591,19 @@
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{jwtToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/pedidos",
+              "raw": "{{urlBase}}/api/pedidos",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
                 "pedidos"
               ]
             },
-            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Lista únicamente los pedidos del cliente autenticado."
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{tokenJwt}}`). Lista únicamente los pedidos del cliente autenticado."
           },
           "response": []
         },
@@ -680,22 +630,12 @@
             }
           ],
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{jwtToken}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/pedidos/{{pedidoId}}",
+              "raw": "{{urlBase}}/api/pedidos/{{pedidoId}}",
               "host": [
-                "{{baseUrl}}"
+                "{{urlBase}}"
               ],
               "path": [
                 "api",
@@ -703,11 +643,21 @@
                 "{{pedidoId}}"
               ]
             },
-            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Devuelve el comprobante del pedido si pertenece al cliente autenticado (`403 Forbidden` en caso contrario o `404 Not Found` si no existe)."
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{tokenJwt}}`). Devuelve el comprobante del pedido si pertenece al cliente autenticado (`403 Forbidden` en caso contrario o `404 Not Found` si no existe)."
           },
           "response": []
         }
       ]
     }
-  ]
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{tokenJwt}}",
+        "type": "string"
+      }
+    ]
+  }
 }
