@@ -1,0 +1,713 @@
+{
+  "info": {
+    "_postman_id": "a7f3c8e2-4b19-4c8d-9a1e-5c2d9f1a8b01",
+    "name": "E-Commerce Storefront API (Avance 3)",
+    "description": "Colección Postman v2.1 para probar todos los endpoints REST del storefront de E-Commerce (Spring Boot + JWT stateless).\n\nFlujo rápido de prueba:\n1. Ejecuta `Iniciar sesión y capturar JWT (POST /api/sesiones)` con el cliente demo (`cliente.demo@ecommerce.com` / `ClienteDemo123`). El script de prueba guarda automáticamente `jwtToken` en las variables de la colección (y en el entorno si está activo).\n2. Ejecuta `Listar productos activos (GET /api/productos)` para capturar automáticamente un `productoId` activo.\n3. Ejecuta las rutas protegidas (`GET/PUT /api/perfil`, `POST /api/productos/{id}/resenias`, `POST/GET /api/pedidos`, `GET /api/pedidos/{id}`), que envían automáticamente `Authorization: Bearer {{jwtToken}}`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "jwtToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clienteEmail",
+      "value": "cliente.demo@ecommerce.com",
+      "type": "string"
+    },
+    {
+      "key": "clientePassword",
+      "value": "ClienteDemo123",
+      "type": "string"
+    },
+    {
+      "key": "productoId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "pedidoId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Clientes y Autenticación",
+      "description": "Endpoints para registro de nuevos clientes, inicio de sesión con emisión de JWT Bearer y gestión del perfil autenticado.",
+      "item": [
+        {
+          "name": "Registrar cliente (POST /api/usuarios)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Registro devuelve 201 Created (o 409 si el correo ya existía)', function () {",
+                  "    pm.expect([201, 409]).to.include(pm.response.code);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('La respuesta nunca expone contrasenia', function () {",
+                  "    pm.expect(json).to.not.have.property('contrasenia');",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test('Rol asignado por servidor es CLIENTE', function () {",
+                  "        pm.expect(json.rol).to.eql('CLIENTE');",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Carlos Prueba\",\n  \"telefono\": \"6441112233\",\n  \"email\": \"carlos.prueba@ecommerce.com\",\n  \"direccion\": \"Av. Náinari #500, Cd. Obregón\",\n  \"contrasenia\": \"ClaveSegura123\",\n  \"confirmacionContrasenia\": \"ClaveSegura123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            },
+            "description": "Endpoint público (noauth). Registra una nueva cuenta con rol CLIENTE asignado en el servidor. Si ejecutas esta petición más de una vez, cambia el campo `email` para evitar `409 Conflict`."
+          },
+          "response": []
+        },
+        {
+          "name": "Iniciar sesión y capturar JWT (POST /api/sesiones)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Inicio de sesión exitoso (200 OK)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Respuesta incluye token JWT Bearer y perfil de usuario sin contraseña', function () {",
+                  "    pm.expect(json.token).to.be.a('string').and.not.be.empty;",
+                  "    pm.expect(json.tipo).to.eql('Bearer');",
+                  "    pm.expect(json.usuario).to.be.an('object');",
+                  "    pm.expect(json.usuario).to.not.have.property('contrasenia');",
+                  "});",
+                  "if (json.token) {",
+                  "    pm.collectionVariables.set('jwtToken', json.token);",
+                  "    if (pm.environment && pm.environment.name) {",
+                  "        pm.environment.set('jwtToken', json.token);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{clienteEmail}}\",\n  \"contrasenia\": \"{{clientePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sesiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sesiones"
+              ]
+            },
+            "description": "Endpoint público (noauth). Autentica al cliente activo y guarda automáticamente `json.token` en la variable `jwtToken` para las peticiones protegidas."
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar perfil autenticado (GET /api/perfil)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Consulta de perfil exitosa (200 OK)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Perfil contiene datos esperados sin contraseña', function () {",
+                  "    pm.expect(json).to.have.property('id');",
+                  "    pm.expect(json).to.have.property('nombre');",
+                  "    pm.expect(json).to.have.property('email');",
+                  "    pm.expect(json).to.not.have.property('contrasenia');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwtToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/perfil",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfil"
+              ]
+            },
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Devuelve el perfil del cliente autenticado."
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar perfil autenticado (PUT /api/perfil)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Actualización de perfil exitosa (200 OK)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "const nuevoToken = pm.response.headers.get('X-New-Token') || json.tokenRenovado;",
+                  "if (nuevoToken) {",
+                  "    pm.collectionVariables.set('jwtToken', nuevoToken);",
+                  "    if (pm.environment && pm.environment.name) {",
+                  "        pm.environment.set('jwtToken', nuevoToken);",
+                  "    }",
+                  "    if (json.email) {",
+                  "        pm.collectionVariables.set('clienteEmail', json.email);",
+                  "        if (pm.environment && pm.environment.name) {",
+                  "            pm.environment.set('clienteEmail', json.email);",
+                  "        }",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwtToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Roaro\",\n  \"telefono\": \"6441234567\",\n  \"email\": \"{{clienteEmail}}\",\n  \"direccion\": \"ITSON, Av. Kino y Antonio Caso #205, Cd. Obregón\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/perfil",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "perfil"
+              ]
+            },
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Si el correo electrónico cambia, el servidor devuelve un JWT renovado en el header `X-New-Token` y en el campo `tokenRenovado`, que el script guarda automáticamente."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Catálogo y Reseñas",
+      "description": "Consulta pública del catálogo activo, filtros/ordenamiento, detalle de producto y reseñas (lectura pública y publicación protegida con JWT).",
+      "item": [
+        {
+          "name": "Listar productos activos (GET /api/productos)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Catálogo responde 200 OK con un arreglo', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an('array');",
+                  "    if (json.length > 0 && json[0].id) {",
+                  "        const idStr = String(json[0].id);",
+                  "        pm.collectionVariables.set('productoId', idStr);",
+                  "        if (pm.environment && pm.environment.name) {",
+                  "            pm.environment.set('productoId', idStr);",
+                  "        }",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            },
+            "description": "Endpoint público (noauth). Lista los productos activos disponibles en tienda y captura automáticamente el primer `id` en `productoId`."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar y ordenar productos (GET /api/productos)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Búsqueda filtrada responde 200 OK con un arreglo', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?nombre=Sony&precioMaximo=6000&orden=desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "nombre",
+                  "value": "Sony"
+                },
+                {
+                  "key": "precioMaximo",
+                  "value": "6000"
+                },
+                {
+                  "key": "orden",
+                  "value": "desc"
+                }
+              ]
+            },
+            "description": "Endpoint público (noauth). Permite filtrar por `nombre`, `precioMaximo` (>= 0) y `orden` (`desc`/`mayor` o `asc`/`menor`)."
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle de producto activo (GET /api/productos/{id})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Detalle de producto responde 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Detalle incluye calificación promedio y total de reseñas', function () {",
+                  "    pm.expect(json).to.have.property('id');",
+                  "    pm.expect(json).to.have.property('calificacionPromedio');",
+                  "    pm.expect(json).to.have.property('totalResenias');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "description": "Endpoint público (noauth). Devuelve el detalle del producto activo indicado o `404 Not Found` si no existe o está inactivo."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar reseñas del producto (GET /api/productos/{id}/resenias)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Listado de reseñas responde 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an('array');",
+                  "    if (json.length > 0) {",
+                  "        pm.expect(json[0]).to.have.property('autorNombre');",
+                  "        pm.expect(json[0]).to.not.have.property('email');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/{{productoId}}/resenias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoId}}",
+                "resenias"
+              ]
+            },
+            "description": "Endpoint público (noauth). Devuelve las opiniones del producto sin exponer correo, teléfono ni dirección del autor."
+          },
+          "response": []
+        },
+        {
+          "name": "Publicar reseña (POST /api/productos/{id}/resenias)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Creación de reseña responde 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Reseña creada devuelve autorNombre y calificación válida', function () {",
+                  "    pm.expect(json).to.have.property('id');",
+                  "    pm.expect(json).to.have.property('autorNombre');",
+                  "    pm.expect(json.calificacion).to.be.within(1, 5);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwtToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"calificacion\": 5,\n  \"comentario\": \"Excelente relación calidad-precio y entrega rápida.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/productos/{{productoId}}/resenias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoId}}",
+                "resenias"
+              ]
+            },
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Publica una reseña asociada al producto y al cliente autenticado."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Pedidos",
+      "description": "Módulo transaccional de pedidos del cliente autenticado (checkout con descuento de stock, historial y detalle anti-IDOR).",
+      "item": [
+        {
+          "name": "Confirmar pedido (POST /api/pedidos)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Pedido creado responde 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Comprobante incluye id, estado PENDIENTE, detalles y total', function () {",
+                  "    pm.expect(json).to.have.property('id');",
+                  "    pm.expect(json.estado).to.eql('PENDIENTE');",
+                  "    pm.expect(json.detalles).to.be.an('array').and.not.be.empty;",
+                  "    pm.expect(json).to.have.property('total');",
+                  "});",
+                  "if (json.id) {",
+                  "    const pedidoStr = String(json.id);",
+                  "    pm.collectionVariables.set('pedidoId', pedidoStr);",
+                  "    if (pm.environment && pm.environment.name) {",
+                  "        pm.environment.set('pedidoId', pedidoStr);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwtToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direccionEnvio\": \"ITSON, Av. Kino y Antonio Caso #205, Cd. Obregón\",\n  \"metodoPago\": \"VISA\",\n  \"detalles\": [\n    {\n      \"productoId\": {{productoId}},\n      \"cantidad\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos"
+              ]
+            },
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Valida stock en transacción con bloqueo pesimista, registra `precioUnitario` como snapshot, descuenta inventario y guarda el `id` del pedido creado en `pedidoId`."
+          },
+          "response": []
+        },
+        {
+          "name": "Historial de pedidos del cliente (GET /api/pedidos)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Historial responde 200 OK con un arreglo', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an('array');",
+                  "    if (json.length > 0 && json[0].id) {",
+                  "        const pedidoStr = String(json[0].id);",
+                  "        pm.collectionVariables.set('pedidoId', pedidoStr);",
+                  "        if (pm.environment && pm.environment.name) {",
+                  "            pm.environment.set('pedidoId', pedidoStr);",
+                  "        }",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwtToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos"
+              ]
+            },
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Lista únicamente los pedidos del cliente autenticado."
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle de pedido del cliente (GET /api/pedidos/{id})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Detalle del pedido responde 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Comprobante contiene detalles y dirección de envío', function () {",
+                  "    pm.expect(json).to.have.property('id');",
+                  "    pm.expect(json).to.have.property('direccionEnvio');",
+                  "    pm.expect(json).to.have.property('destinatario');",
+                  "    pm.expect(json.detalles).to.be.an('array').and.not.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwtToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pedidos/{{pedidoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}"
+              ]
+            },
+            "description": "Endpoint protegido con JWT (`Authorization: Bearer {{jwtToken}}`). Devuelve el comprobante del pedido si pertenece al cliente autenticado (`403 Forbidden` en caso contrario o `404 Not Found` si no existe)."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
