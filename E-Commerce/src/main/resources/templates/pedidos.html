@@ -7,33 +7,34 @@
 </head>
 <body>
     <header>
-        <div class = div>
-            <div class = "logo">
-                <a href="./index.html">
-                    <img th:src="@{/imgs/Logo_completo.png}" src="../static/imgs/Logo completo.png" alt="Logo de la marca">
+        <div class="div">
+            <div class="logo">
+                <a th:href="@{/index}" href="/index">
+                    <img th:src="@{/imgs/Logo_completo.png}" src="../static/imgs/Logo_completo.png" alt="Logo de la marca">
                 </a>
              </div>
-            <div class = "usuario">
-                <a href="./perfilUsuario.html"><img th:src="@{/imgs/user.png}" src="../static/imgs/user.png" alt=""></a>
-                <h3>Cerrar sesión</h3>
+            <div class="usuario">
+                <a th:href="@{/perfilUsuario}" href="/perfilUsuario"><img th:src="@{/imgs/user.png}" src="../static/imgs/user.png" alt="Usuario"></a>
             </div>
         </div>
     </header>
 
     <div class="contenido-flex">
         <aside>
-            <a href="./catalogo.html">Catalogo</a>
-            <a href="./carrito.html">Carrito</a>
-            <a href="./pedidos.html">Gestion de pedidos</a>
-            <a href="./adminPrincipal.html">Administrador</a>
-            <a href="./login.html">Iniciar Sesión</a>
+            <a th:href="@{/catalogo}" href="/catalogo">Catalogo</a>
+            <a th:href="@{/carrito}" href="/carrito">Carrito</a>
+            <a th:href="@{/pedidos}" href="/pedidos">Gestion de pedidos</a>
+            <a th:href="@{/adminPrincipal}" href="/adminPrincipal">Administrador</a>
+            <a th:href="@{/login}" href="/login">Iniciar Sesión</a>
         </aside>
 
         <main class="main-historial">
-            <div class = "top-contenedor">
-                <a href="./index.html"><img th:src="@{/imgs/back.png}" src="../static/imgs/back.png" alt=""></a>
+            <div class="top-contenedor">
+                <a th:href="@{/index}" href="/index"><img th:src="@{/imgs/back.png}" src="../static/imgs/back.png" alt="Volver"></a>
                 <h1>Historial de pedidos</h1>
             </div>
+
+            <div id="aviso-pedidos"></div>
 
             <div class="catalogo-wrap">
                 <table class="tabla-productos">
@@ -45,36 +46,15 @@
                             <th>Estado</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="tabla-pedidos-body">
                         <tr>
-                            <td>#458921</td>
-                            <td>06/03/2026</td>
-                            <td>$1,091</td>
-                            <td>Pendiente</td>
-                        </tr>
-                        <tr>
-                            <td>#458615</td>
-                            <td>02/03/2026</td>
-                            <td>$699</td>
-                            <td>Entregado</td>
-                        </tr>
-                        <tr>
-                            <td>#458200</td>
-                            <td>28/03/2026</td>
-                            <td>$392</td>
-                            <td>Entregado</td>
-                        </tr>
-                        <tr>
-                            <td>#457980</td>
-                            <td>20/03/2026</td>
-                            <td>$1,450</td>
-                            <td>Entregado</td>
+                            <td colspan="4">Cargando historial de pedidos...</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <a href="./index.html" class="btn-volver-inicio">Volver al Inicio</a>
+            <a th:href="@{/index}" href="/index" class="btn-volver-inicio">Volver al Inicio</a>
         </main>
     </div>
 
@@ -101,5 +81,6 @@
             </ul>
         </div>
     </footer>
+    <script type="module" th:src="@{/js/paginas/pedidos.js}"></script>
 </body>
 </html>

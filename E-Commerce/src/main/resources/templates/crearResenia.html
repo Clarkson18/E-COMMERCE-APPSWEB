@@ -7,49 +7,49 @@
     </head>
     <body>
          <header>
-            <div class = div>
-                <div class = "logo">
-                    <a href="./index.html">
-                        <img th:src="@{/imgs/Logo_completo.png}" src="../static/imgs/Logo completo.png" alt="Logo de la marca">
+            <div class="div">
+                <div class="logo">
+                    <a th:href="@{/index}" href="/index">
+                        <img th:src="@{/imgs/Logo_completo.png}" src="../static/imgs/Logo_completo.png" alt="Logo de la marca">
                     </a>
                 </div>
-                <div class = "usuario">
-                    <a href="./perfilUsuario.html"><img th:src="@{/imgs/user.png}" src="../static/imgs/user.png" alt=""></a>
-                <h3>Cerrar sesión</h3>
+                <div class="usuario">
+                    <a th:href="@{/login}" href="/login"><img th:src="@{/imgs/user.png}" src="../static/imgs/user.png" alt="Usuario"></a>
                 </div>
             </div>
         </header>
         <main>
-            <div class = "top-contenedor">
-                <a href="./catalogo.html"><img th:src="@{/imgs/back.png}" src="../static/imgs/back.png" alt=""></a>
+            <div class="top-contenedor">
+                <a th:href="@{/catalogo}" href="/catalogo"><img th:src="@{/imgs/back.png}" src="../static/imgs/back.png" alt="Volver"></a>
             </div>
+            <div id="aviso-form"></div>
             <div class="contenido-grid">
                 <section class="seccion-producto">
-                    <img th:src="@{/imgs/sonywh5.jpeg}" src="../static/imgs/sonywh5.jpeg" alt="Producto" class="img-producto">
-                    <div class="puntuacion-actual">
-                        ⭐⭐⭐⭐ 4 
+                    <img id="resenia-producto-img" th:src="@{/imgs/Catalogo.png}" src="../static/imgs/Catalogo.png" alt="Producto" class="img-producto">
+                    <div id="resenia-producto-rating" class="puntuacion-actual">
+                        Cargando calificación...
                     </div>
                 </section>
                 <section class="seccion-form">
-                    <h1>Audifonos Sony wh10000-xm5</h1>
-                    <form>
+                    <h1 id="resenia-producto-nombre">Producto</h1>
+                    <form id="form-resenia">
                         <div class="campo-puntuacion">
-                            <label>Calificacion:</label>
-                            <select name="rating">
+                            <label for="select-calificacion">Calificación:</label>
+                            <select id="select-calificacion" name="calificacion" required>
                                 <option value="1">1</option>
                                 <option value="2">2</option>
                                 <option value="3">3</option>
                                 <option value="4">4</option>
-                                <option value="5">5</option>
+                                <option value="5" selected>5</option>
                             </select>
                         </div>
                         <div class="campo-comentario">
-                            <label>¡Comenta tu experiencia con este producto!</label>
-                            <textarea placeholder="Escribe aquí..." class = "reseniaArea"></textarea>
+                            <label for="txt-comentario">¡Comenta tu experiencia con este producto!</label>
+                            <textarea id="txt-comentario" name="comentario" placeholder="Escribe aquí..." class="reseniaArea" maxlength="2000" required></textarea>
                         </div>
                         <div class="contenedor-botones-resena">
-                            <button type="button" class="btn-cancelar">Cancelar</button>
-                            <button type="submit" class="btn-publicar">Publicar</button>
+                            <button id="btn-cancelar-resenia" type="button" class="btn-cancelar">Cancelar</button>
+                            <button id="btn-publicar-resenia" type="submit" class="btn-publicar">Publicar</button>
                         </div>
                     </form>
                 </section>
@@ -79,5 +79,6 @@
                 </ul>
             </div>
         </footer>
+        <script type="module" th:src="@{/js/paginas/crear-resenia.js}"></script>
     </body>
 </html>

@@ -392,8 +392,25 @@ footer {
     background-color: white;
 }
 
+.opcion-radio {
+    position: relative;
+}
+
 .opcion-radio input {
-    display: none;
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+}
+
+.opcion-radio input:focus-visible + .custom-radio {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
 }
 
 .opcion-radio input:checked+.custom-radio {
@@ -1361,4 +1378,115 @@ footer .logo-footer {
     transform: translateY(-2px);
     /* Efecto de elevación al hacer hover/pasar el mouse por encima */
     box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* Estilos auxiliares de integración con API REST en Storefront */
+.alerta-ui {
+    margin: 14px auto;
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    max-width: 780px;
+}
+
+.alerta-ui p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.alerta-lista {
+    margin: 8px 0 0 18px;
+}
+
+.alerta-error {
+    background-color: #fff0f0;
+    border-color: #d9534f;
+    color: #842029;
+}
+
+.alerta-exito {
+    background-color: #e8f6ee;
+    border-color: #2e8b57;
+    color: #145a32;
+}
+
+.alerta-info {
+    background-color: #eef5ff;
+    border-color: #4a6ee0;
+    color: #1d3575;
+}
+
+.perfil-header-link,
+.enlace-sesion-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #111111;
+    font-weight: bold;
+}
+
+.nombre-usuario-header {
+    font-size: 1rem;
+    font-family: sans-serif;
+}
+
+.btn-cerrar-sesion {
+    background-color: var(--color-principal);
+    color: #ffffff;
+    border: 2px solid #111111;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-cerrar-sesion:hover {
+    background-color: #252830;
+}
+
+.disponibilidad.agotado,
+.item-disponible.agotado,
+.etiqueta-agotado {
+    color: #b71c1c;
+    font-weight: bold;
+}
+
+.logo-tarjeta {
+    cursor: pointer;
+}
+
+.logo-tarjeta.metodo-activo {
+    border: 3px solid var(--color-acento);
+    box-shadow: 0 0 0 2px #111111;
+}
+
+.direccion-envio-input {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 2px solid #333333;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.carrito-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 25px 10px;
+    text-align: center;
+}
+
+.acciones-detalle-resenia {
+    margin-top: 10px;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }

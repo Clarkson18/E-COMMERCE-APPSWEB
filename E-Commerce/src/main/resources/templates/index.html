@@ -7,27 +7,29 @@
     </head>
     <body>
         <header>
-            <div class = div>
-                <div class = "logo">
-                    <a href="./index.html">
-                        <img th:src="@{/imgs/Logo_completo.png}" src="../static/imgs/Logo completo.png" alt="Logo de la marca">
+            <div class="div">
+                <div class="logo">
+                    <a th:href="@{/index}" href="/index">
+                        <img th:src="@{/imgs/Logo_completo.png}" src="../static/imgs/Logo_completo.png" alt="Logo de la marca">
                     </a>
                 </div>
-                <div class = "usuario">
-                    <a href="./perfilUsuario.html"><img th:src="@{/imgs/user.png}" src="../static/imgs/user.png" alt=""></a>
-                <h3>Cerrar sesión</h3>
+                <div class="usuario">
+                    <a th:href="@{/login}" href="/login" class="enlace-sesion-header">
+                        <img th:src="@{/imgs/user.png}" src="../static/imgs/user.png" alt="Iniciar sesión">
+                        <span>Iniciar sesión</span>
+                    </a>
                 </div>
             </div>
         </header>
-        <div class = "contenido-flex">
+        <div class="contenido-flex">
             <aside>
-                <a href="./catalogo.html">Catalogo</a>
-                <a href="./carrito.html">Carrito</a>
-                <a href="./pedidos.html">Gestion de pedidos</a>
-                <a href="./adminPrincipal.html">Administrador</a>
-                <a href="./login.html">Iniciar Sesión</a>
+                <a th:href="@{/catalogo}" href="/catalogo">Catalogo</a>
+                <a th:href="@{/carrito}" href="/carrito">Carrito</a>
+                <a th:href="@{/pedidos}" href="/pedidos">Gestion de pedidos</a>
+                <a th:href="@{/adminPrincipal}" href="/adminPrincipal">Administrador</a>
+                <a th:href="@{/login}" href="/login">Iniciar Sesión</a>
             </aside>
-            <main class ="main-index">
+            <main class="main-index">
                 <section>
                     <h2>Integrantes del equipo</h2>
                     <p>RobertoVerdugo - 248285</p>
@@ -64,5 +66,6 @@
                 </ul>
             </div>
         </footer>
+        <script type="module" th:src="@{/js/paginas/index.js}"></script>
     </body>
 </html>

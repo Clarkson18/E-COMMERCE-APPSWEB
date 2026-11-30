@@ -7,31 +7,30 @@
     </head>
     <body>
         <header>
-            <div class = div>
-                <div class = "logo">
-                    <a href="./index.html">
-                        <img th:src="@{/imgs/Logo_completo.png}" src="../static/imgs/Logo completo.png" alt="Logo de la marca">
+            <div class="div">
+                <div class="logo">
+                    <a th:href="@{/index}" href="/index">
+                        <img th:src="@{/imgs/Logo_completo.png}" src="../static/imgs/Logo_completo.png" alt="Logo de la marca">
                     </a>
                 </div>
-                <div class = "usuario">
-                    <a href="./perfilUsuario.html"><img th:src="@{/imgs/user.png}" src="../static/imgs/user.png" alt=""></a>
-                <h3>Cerrar sesión</h3>
+                <div class="usuario">
+                    <a th:href="@{/login}" href="/login"><img th:src="@{/imgs/user.png}" src="../static/imgs/user.png" alt="Usuario"></a>
                 </div>
             </div>
         </header>
-        <div class = "contenido-flex">
-            <aside> 
-                <form class="contenedor-filtros">
+        <div class="contenido-flex">
+            <aside>
+                <form id="form-filtros" class="contenedor-filtros">
                     <h2>Filtrar Búsqueda</h2>
 
                     <div class="campo">
                         <label for="txt_productos">Nombre del producto</label>
-                        <input type="text" name="txt_productos" id="txt_productos" >
+                        <input type="text" name="nombre" id="txt_productos" maxlength="150">
                     </div>
 
                     <div class="campo">
                         <label for="txt_precio">Precio máximo</label>
-                        <input type="number" name="txt_precio" id="txt_precio" >
+                        <input type="number" name="precioMaximo" id="txt_precio" min="0" step="0.01">
                     </div>
 
                     <div class="contenedor-radio">
@@ -51,12 +50,13 @@
                     <button type="submit" class="btn-estilo btn-aplicar">Aplicar Filtros</button>
                 </form>
             </aside>
-            <main class ="main-index">
-                <div class = "top-contenedor">
-                    <a href="./index.html"><img th:src="@{/imgs/back.png}" src="../static/imgs/back.png" alt=""></a>
+            <main class="main-index">
+                <div class="top-contenedor">
+                    <a th:href="@{/index}" href="/index"><img th:src="@{/imgs/back.png}" src="../static/imgs/back.png" alt="Volver"></a>
                     <h1>Catalogo de productos</h1>
                 </div>
-                <div class = "catalogo-wrap">
+                <div id="aviso-catalogo"></div>
+                <div class="catalogo-wrap">
                     <table class="tabla-productos">
                         <thead>
                             <tr>
@@ -65,55 +65,12 @@
                             <th>Acciones</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="tabla-catalogo-body">
                             <tr>
-                                <td><strong>Smartphone X</strong></td>
-                                <td>$899.00</td>
-                                <td class="celda-acciones">
-                                    <div class="contenedor-botones">
-                                        <a href="detallesProducto.html" class="btn-estilo btn-detalles">Detalles</a>
-                                        <a href="carrito.html" class="btn-estilo btn-carrito">Añadir al carrito</a>
-                                        <a href="crearResenia.html" class="btn-estilo btn-resena">Reseña </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><strong>Laptop ZenBook 14</strong></td>
-                                <td>$1,150.00</td>
-                                <td class="celda-acciones">
-                                    <div class="contenedor-botones">
-                                        <a href="detallesProducto.html" class="btn-estilo btn-detalles">Detalles</a>
-                                        <a href="carrito.html?id=102" class="btn-estilo btn-carrito">Añadir al carrito</a>
-                                        <a href="crearResenia.html" class="btn-estilo btn-resena">Reseña</a>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td><strong>Sony WH-1000XM5</strong></td>
-                                <td>$4,953.00</td>
-                                <td class="celda-acciones">
-                                    <div class="contenedor-botones">
-                                        <a href="detallesProducto.html" class="btn-estilo btn-detalles">Detalles</a>
-                                        <a href="carrito.html?id=103" class="btn-estilo btn-carrito">Añadir al carrito</a>
-                                        <a href="crearResenia.html" class="btn-estilo btn-resena">Reseña</a>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td><strong>Monitor LG UltraWide 34"</strong></td>
-                                <td>$450.00</td>
-                                <td class="celda-acciones">
-                                    <div class="contenedor-botones">
-                                        <a href="detallesProducto.html" class="btn-estilo btn-detalles">Detalles</a>
-                                        <a href="carrito.html?id=104" class="btn-estilo btn-carrito">Añadir al carrito</a>
-                                        <a href="crearResenia.html" class="btn-estilo btn-resena">Reseña</a>
-                                    </div>
-                                </td>
+                                <td colspan="3">Cargando catálogo...</td>
                             </tr>
                         </tbody>
-                        </table>
+                    </table>
                 </div>
             </main>
         </div>
@@ -144,5 +101,6 @@
                 </ul>
             </div>
         </footer>
+        <script type="module" th:src="@{/js/paginas/catalogo.js}"></script>
     </body>
 </html>
