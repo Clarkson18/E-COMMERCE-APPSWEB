@@ -29,8 +29,8 @@
                 <tbody>
                     <tr th:each="p : ${productos}">
                         <td th:text="${p.nombre}"></td>
-                        <td th:text="${'$' + #numbers.formatDecimal(p.precio, 1, 2)}"></td>
-                        <td th:text="${p.stock}"></td>
+                        <td th:text="${'$' + #numbers.formatDecimal(p.precio, 1, 'COMMA', 2, 'POINT')}"></td>
+                        <td th:text="${#numbers.formatInteger(p.stock, 1, 'COMMA')}"></td>
                         <td th:text="${p.activo ? 'Activo' : 'Inactivo'}"></td>
                         <td class="acciones">
                             <a th:href="@{/admin/productos/{id}/editar(id=${p.id})}">Editar</a>

@@ -124,7 +124,13 @@ class DatosInicialesYStorefrontTests {
             mvc.perform(get(ruta)).andExpect(status().isOk());
         }
 
-        mvc.perform(get("/imgs/Logo_completo.png")).andExpect(status().isOk());
+        String[] imagenes = {
+                "/imgs/Logo_completo.png", "/imgs/focos.webp",
+                "/imgs/frenos.svg", "/imgs/amortiguador.svg", "/imgs/filtros.svg", "/imgs/bujias.svg"
+        };
+        for (String imagen : imagenes) {
+            mvc.perform(get(imagen)).andExpect(status().isOk());
+        }
 
         String[] scriptsJs = {
                 "/js/api.js", "/js/carrito-storage.js", "/js/sesion-ui.js",

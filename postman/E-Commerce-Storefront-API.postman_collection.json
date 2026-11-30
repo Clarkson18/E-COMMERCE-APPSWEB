@@ -354,7 +354,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/productos?nombre=Sony&precioMaximo=6000&orden=desc",
+              "raw": "{{baseUrl}}/api/productos?nombre=Faros&precioMaximo=3000&orden=desc",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -365,11 +365,11 @@
               "query": [
                 {
                   "key": "nombre",
-                  "value": "Sony"
+                  "value": "Faros"
                 },
                 {
                   "key": "precioMaximo",
-                  "value": "6000"
+                  "value": "3000"
                 },
                 {
                   "key": "orden",

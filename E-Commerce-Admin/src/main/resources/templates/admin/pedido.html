@@ -28,9 +28,9 @@
                 <tbody>
                     <tr th:each="d : ${pedido.detalles}">
                         <td th:text="${d.producto.nombre}"></td>
-                        <td th:text="${d.cantidad}"></td>
-                        <td th:text="${'$' + #numbers.formatDecimal(d.precioUnitario, 1, 2)}"></td>
-                        <td th:text="${'$' + #numbers.formatDecimal(d.subtotal, 1, 2)}"></td>
+                        <td th:text="${#numbers.formatInteger(d.cantidad, 1, 'COMMA')}"></td>
+                        <td th:text="${'$' + #numbers.formatDecimal(d.precioUnitario, 1, 'COMMA', 2, 'POINT')}"></td>
+                        <td th:text="${'$' + #numbers.formatDecimal(d.subtotal, 1, 'COMMA', 2, 'POINT')}"></td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(pedido.detalles)}">
                         <td colspan="4">Este pedido no contiene detalles.</td>
@@ -38,7 +38,7 @@
                 </tbody>
             </table>
         </div>
-        <p class="total">Total: <strong th:text="${'$' + #numbers.formatDecimal(pedido.total, 1, 2)}"></strong></p>
+        <p class="total">Total: <strong th:text="${'$' + #numbers.formatDecimal(pedido.total, 1, 'COMMA', 2, 'POINT')}"></strong></p>
         <form class="formulario" th:action="@{/admin/pedidos/{id}/estado(id=${pedido.id})}" method="post">
             <label for="estado">Actualizar estado</label><select id="estado" name="estado">
                 <option th:each="e : ${estados}" th:value="${e}" th:text="${e}" th:selected="${e == pedido.estado}">

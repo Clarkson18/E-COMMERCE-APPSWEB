@@ -79,7 +79,7 @@ class ModuloCatalogoYReseniasTests {
         p.setDescripcion(descripcion);
         p.setPrecio(new BigDecimal(precio));
         p.setStock(stock);
-        p.setImagenUrl("/imgs/sonywh5.jpeg");
+        p.setImagenUrl("/imgs/focos.webp");
         p.setActivo(activo);
         return productos.save(p);
     }
@@ -108,27 +108,27 @@ class ModuloCatalogoYReseniasTests {
 
     @Test
     void catalogoListaSoloActivosFiltraYOrdenaSeguramente() throws Exception {
-        Producto audifonos = crearProducto("Sony WH-1000XM5", "Cancelación de ruido", "4953.00", 12, true);
-        Producto laptop = crearProducto("Laptop ZenBook 14", "Ultrabook OLED", "1150.00", 0, true);
-        Producto monitor = crearProducto("Monitor LG UltraWide", "Monitor 34 pulgadas", "450.00", 5, true);
+        Producto amortiguadores = crearProducto("Amortiguadores de Gas", "Suspensión reforzada", "4953.00", 12, true);
+        Producto discos = crearProducto("Juego de Discos y Balatas", "Frenos cerámicos", "1150.00", 0, true);
+        Producto filtro = crearProducto("Filtro de Aire Alto Flujo", "Filtro lavable deportivo", "450.00", 5, true);
         crearProducto("Producto Oculto", "Inactivo", "9999.00", 10, false);
 
         mvc.perform(get("/api/productos"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$", hasSize(3)))
-                .andExpect(jsonPath("$[0].id").value(audifonos.getId()))
+                .andExpect(jsonPath("$[0].id").value(amortiguadores.getId()))
                 .andExpect(jsonPath("$[0].disponible").value(true))
-                .andExpect(jsonPath("$[1].id").value(laptop.getId()))
+                .andExpect(jsonPath("$[1].id").value(discos.getId()))
                 .andExpect(jsonPath("$[1].stock").value(0))
                 .andExpect(jsonPath("$[1].disponible").value(false))
-                .andExpect(jsonPath("$[2].id").value(monitor.getId()))
+                .andExpect(jsonPath("$[2].id").value(filtro.getId()))
                 .andExpect(content().string(not(containsString("Producto Oculto"))));
 
-        mvc.perform(get("/api/productos").param("nombre", "sony"))
+        mvc.perform(get("/api/productos").param("nombre", "amortiguador"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
-                .andExpect(jsonPath("$[0].nombre").value("Sony WH-1000XM5"));
+                .andExpect(jsonPath("$[0].nombre").value("Amortiguadores de Gas"));
 
         mvc.perform(get("/api/productos").param("nombre", "%"))
                 .andExpect(status().isOk())
@@ -139,16 +139,16 @@ class ModuloCatalogoYReseniasTests {
                         .param("orden", "asc"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].id").value(monitor.getId()))
-                .andExpect(jsonPath("$[1].id").value(laptop.getId()));
+                .andExpect(jsonPath("$[0].id").value(filtro.getId()))
+                .andExpect(jsonPath("$[1].id").value(discos.getId()));
 
         mvc.perform(get("/api/productos")
                         .param("precioMaximo", "1150.00")
                         .param("orden", "Menor"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].id").value(monitor.getId()))
-                .andExpect(jsonPath("$[1].id").value(laptop.getId()));
+                .andExpect(jsonPath("$[0].id").value(filtro.getId()))
+                .andExpect(jsonPath("$[1].id").value(discos.getId()));
 
         mvc.perform(get("/api/productos").param("precioMaximo", "-1"))
                 .andExpect(status().isBadRequest())
@@ -229,7 +229,7 @@ class ModuloCatalogoYReseniasTests {
 
     @Test
     void creacionReseniaExigeJwtClienteActivoYValidaEntrada() throws Exception {
-        Producto producto = crearProducto("Sony WH-1000XM5", "Audífonos", "4953.00", 10, true);
+        Producto producto = crearProducto("Amortiguadores de Gas", "Suspensión reforzada", "4953.00", 10, true);
         Producto inactivo = crearProducto("Oculto", "No visible", "100.00", 5, false);
 
         Usuario clienteActivo = crearUsuario("Hassan Kabande", "hassan@example.com", RolUsuario.CLIENTE, true);
@@ -240,7 +240,7 @@ class ModuloCatalogoYReseniasTests {
         String tokenInactivo = jwtService.generarToken(clienteInactivo);
         String tokenAdmin = jwtService.generarToken(admin);
 
-        CrearReseniaRequest valida = new CrearReseniaRequest(5, "  Excelente sonido y comodidad.  ");
+        CrearReseniaRequest valida = new CrearReseniaRequest(5, "  Excelente ajuste y frenado seguro.  ");
 
         mvc.perform(post("/api/productos/{id}/resenias", producto.getId())
                         .contentType(MediaType.APPLICATION_JSON)
@@ -295,7 +295,7 @@ class ModuloCatalogoYReseniasTests {
                 .andExpect(jsonPath("$.productoId").value(producto.getId()))
                 .andExpect(jsonPath("$.autorNombre").value("Hassan Kabande"))
                 .andExpect(jsonPath("$.calificacion").value(5))
-                .andExpect(jsonPath("$.comentario").value("Excelente sonido y comodidad."))
+                .andExpect(jsonPath("$.comentario").value("Excelente ajuste y frenado seguro."))
                 .andExpect(jsonPath("$.fecha").isNotEmpty())
                 .andExpect(content().string(not(containsString("hassan@example.com"))));
 

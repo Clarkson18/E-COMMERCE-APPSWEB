@@ -230,6 +230,15 @@ aside nav a:hover {
     color: var(--color-negro);
 }
 
+aside nav a.enlace-tienda {
+    margin-top: 12px;
+    border: 1px solid var(--color-hover-nav);
+}
+
+aside nav a.enlace-tienda:hover {
+    border-color: var(--color-acento);
+}
+
 main {
     padding: 32px;
     min-width: 0;
@@ -367,6 +376,12 @@ tbody tr:last-child td {
     margin-top: 24px;
 }
 
+.retorno-tienda {
+    margin: 20px 0 0;
+    text-align: center;
+    font-weight: 600;
+}
+
 .login-logo {
     background: var(--color-acento);
     margin: -36px -36px 28px;
@@ -418,6 +433,11 @@ tbody tr:last-child td {
         display: flex;
         flex-wrap: wrap;
         gap: 0;
+    }
+
+    aside nav a.enlace-tienda {
+        margin-top: 0;
+        border: 0;
     }
 
     .cabecera {

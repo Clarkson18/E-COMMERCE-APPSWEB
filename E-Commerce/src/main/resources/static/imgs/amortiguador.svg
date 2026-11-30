@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Par de amortiguadores de gas con resorte rojo">
+  <rect width="400" height="400" fill="#ffffff"/>
+  <ellipse cx="200" cy="355" rx="120" ry="15" fill="#e5e8ee"/>
+  <!-- Amortiguador izquierdo -->
+  <g transform="translate(88, 35)">
+    <rect x="34" y="10" width="20" height="22" rx="4" fill="#2f3542"/>
+    <circle cx="44" cy="10" r="14" fill="#3b3f4a" stroke="#1e2229" stroke-width="4"/>
+    <circle cx="44" cy="10" r="6" fill="#ffffff"/>
+    <rect x="37" y="32" width="14" height="110" fill="#d6dce5" stroke="#2f3542" stroke-width="3"/>
+    <!-- Cuerpo inferior negro -->
+    <rect x="28" y="142" width="32" height="150" rx="5" fill="#3b3f4a" stroke="#1e2229" stroke-width="4"/>
+    <rect x="20" y="142" width="48" height="10" rx="3" fill="#ffb000" stroke="#1e2229" stroke-width="3"/>
+    <!-- Resorte rojo -->
+    <path d="M18 52 L70 68 L18 84 L70 100 L18 116 L70 132 L18 148" fill="none" stroke="#d92b2b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 52 L70 68 L18 84 L70 100 L18 116 L70 132 L18 148" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="18" y="42" width="52" height="10" rx="3" fill="#2f3542"/>
+    <!-- Bushing inferior -->
+    <circle cx="44" cy="304" r="15" fill="#3b3f4a" stroke="#1e2229" stroke-width="4"/>
+    <circle cx="44" cy="304" r="6" fill="#ffffff"/>
+  </g>
+  <!-- Amortiguador derecho -->
+  <g transform="translate(224, 35)">
+    <rect x="34" y="10" width="20" height="22" rx="4" fill="#2f3542"/>
+    <circle cx="44" cy="10" r="14" fill="#3b3f4a" stroke="#1e2229" stroke-width="4"/>
+    <circle cx="44" cy="10" r="6" fill="#ffffff"/>
+    <rect x="37" y="32" width="14" height="110" fill="#d6dce5" stroke="#2f3542" stroke-width="3"/>
+    <rect x="28" y="142" width="32" height="150" rx="5" fill="#3b3f4a" stroke="#1e2229" stroke-width="4"/>
+    <rect x="20" y="142" width="48" height="10" rx="3" fill="#ffb000" stroke="#1e2229" stroke-width="3"/>
+    <path d="M18 52 L70 68 L18 84 L70 100 L18 116 L70 132 L18 148" fill="none" stroke="#d92b2b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 52 L70 68 L18 84 L70 100 L18 116 L70 132 L18 148" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="18" y="42" width="52" height="10" rx="3" fill="#2f3542"/>
+    <circle cx="44" cy="304" r="15" fill="#3b3f4a" stroke="#1e2229" stroke-width="4"/>
+    <circle cx="44" cy="304" r="6" fill="#ffffff"/>
+  </g>
+</svg>

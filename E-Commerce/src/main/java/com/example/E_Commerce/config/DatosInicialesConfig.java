@@ -78,35 +78,35 @@ public class DatosInicialesConfig {
 
             if (productos.count() == 0) {
                 crearProducto(
-                        "Audífonos Sony WH-1000XM5",
-                        "Audífonos ligeros con acabado suave adaptable y cancelación activa de ruido de última generación.",
-                        "4953.00",
-                        15,
-                        "/imgs/sonywh5.jpeg");
-                crearProducto(
                         "Kit de Faros Auto LED H4 H7 18000lm",
-                        "Kit de faros LED automotrices luz alta y baja 80W 6500K de alta luminosidad.",
+                        "Kit de faros LED automotrices luz alta y baja 80W 6500K de alta luminosidad con disipador de aluminio.",
                         "392.00",
                         20,
                         "/imgs/focos.webp");
                 crearProducto(
-                        "Escáner Automotriz OBD2 V529",
-                        "Herramienta de diagnóstico vehicular multimarca con lectura de códigos de falla en tiempo real.",
-                        "699.00",
-                        10,
-                        "/imgs/Catalogo.png");
+                        "Juego de Discos Perforados y Balatas Cerámicas",
+                        "Kit delantero de discos ventilados perforados y balatas cerámicas de bajo polvo para frenado de alto desempeño.",
+                        "1850.00",
+                        12,
+                        "/imgs/frenos.svg");
                 crearProducto(
-                        "Laptop ZenBook 14 OLED",
-                        "Ultrabook ligera con pantalla OLED de 14 pulgadas, 16GB RAM y SSD de 512GB.",
-                        "18999.00",
-                        6,
-                        "/imgs/Catalogo.png");
-                crearProducto(
-                        "Monitor LG UltraWide 34 pulgadas",
-                        "Monitor panorámico WQHD de 34 pulgadas ideal para productividad y multitarea.",
-                        "6450.00",
+                        "Amortiguadores de Gas Delanteros (Par)",
+                        "Par de amortiguadores presurizados con gas nitrógeno y resorte helicoidal reforzado para mayor estabilidad.",
+                        "2490.00",
                         8,
-                        "/imgs/Catalogo.png");
+                        "/imgs/amortiguador.svg");
+                crearProducto(
+                        "Kit de Afinación: Filtro de Aire y Aceite",
+                        "Paquete de mantenimiento preventivo con filtro de aire de alto flujo y filtro de aceite sintético.",
+                        "540.00",
+                        25,
+                        "/imgs/filtros.svg");
+                crearProducto(
+                        "Juego de 4 Bujías de Iridio Laser",
+                        "Juego de 4 bujías con electrodo central de iridio fino para arranque inmediato y ahorro de combustible.",
+                        "780.00",
+                        18,
+                        "/imgs/bujias.svg");
             }
 
             List<Producto> listaProductos = productos.findAll();
@@ -123,20 +123,20 @@ public class DatosInicialesConfig {
                         autor1,
                         primero,
                         5,
-                        "Excelente calidad de sonido y aislamiento del ruido externo.",
+                        "Iluminación blanca muy potente en carretera y fáciles de instalar.",
                         LocalDateTime.now().minusDays(2));
                 crearResenia(
                         autor2,
                         primero,
                         4,
-                        "Muy cómodos para uso prolongado y buena duración de batería.",
+                        "Excelente corte de luz sin deslumbrar y buen disipador térmico.",
                         LocalDateTime.now().minusDays(1));
                 if (listaProductos.size() > 1) {
                     crearResenia(
                             autor1,
                             listaProductos.get(1),
                             5,
-                            "Iluminación muy potente y fácil de instalar en el vehículo.",
+                            "Frenado firme, silencioso y sin dejar polvo negro en los rines.",
                             LocalDateTime.now().minusHours(12));
                 }
             }

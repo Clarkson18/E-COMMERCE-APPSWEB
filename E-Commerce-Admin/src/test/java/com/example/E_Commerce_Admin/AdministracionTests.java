@@ -185,4 +185,49 @@ class AdministracionTests {
                 .andExpect(flash().attributeExists("error"));
         assertTrue(usuarios.findById(admin.getId()).orElseThrow().isActivo());
     }
+
+    @Test
+    void navegacionTiendaYFormatoMiles() throws Exception {
+        mvc.perform(get("/admin/login"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("href=\"http://localhost:8080\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Volver a la tienda")));
+
+        var session = ingresar();
+        mvc.perform(get("/admin").session(session))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("href=\"http://localhost:8080\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Volver a la tienda")));
+
+        var producto = new Producto();
+        producto.setNombre("Laptop Gamer");
+        producto.setPrecio(new BigDecimal("18999.50"));
+        producto.setStock(1500);
+        producto = productos.save(producto);
+
+        var pedido = new Pedido();
+        pedido.setUsuario(cliente);
+        pedido.setDireccionEnvio("Dirección de prueba");
+        var detalle = new DetallePedido();
+        detalle.setProducto(producto);
+        detalle.setCantidad(1200);
+        detalle.setPrecioUnitario(new BigDecimal("1250.50"));
+        pedido.agregarDetalle(detalle);
+        pedido = pedidos.save(pedido);
+
+        mvc.perform(get("/admin/productos").session(session))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("$18,999.50")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("1,500")));
+
+        mvc.perform(get("/admin/pedidos").session(session))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("$1,500,600.00")));
+
+        mvc.perform(get("/admin/pedidos/" + pedido.getId()).session(session))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("1,200")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("$1,250.50")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("$1,500,600.00")));
+    }
 }

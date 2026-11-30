@@ -86,7 +86,7 @@ class ModuloPedidosCheckoutTests {
         p.setDescripcion("Descripción de " + nombre);
         p.setPrecio(new BigDecimal(precio));
         p.setStock(stock);
-        p.setImagenUrl("/imgs/sonywh5.jpeg");
+        p.setImagenUrl("/imgs/focos.webp");
         p.setActivo(activo);
         return productos.save(p);
     }
@@ -294,7 +294,7 @@ class ModuloPedidosCheckoutTests {
         String tokenA = jwtService.generarToken(clienteA);
         String tokenB = jwtService.generarToken(clienteB);
 
-        Producto producto = crearProducto("Audífonos", "300.00", 10, true);
+        Producto producto = crearProducto("Bujías de Iridio", "300.00", 10, true);
 
         long pedidoA1 = crearPedidoViaApi(tokenA, producto.getId(), 1, "Dirección A1");
         long pedidoA2 = crearPedidoViaApi(tokenA, producto.getId(), 2, "Dirección A2");
