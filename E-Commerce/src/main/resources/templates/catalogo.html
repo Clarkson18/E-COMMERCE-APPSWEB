@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Ecommerce web</title>
+    <link rel="stylesheet" th:href="@{/styles/styles.css}" href="../static/styles/styles.css">
+</head>
+<body>
+<header>
+    <div class="div">
+        <div class="logo">
+            <a th:href="@{/index}" href="/index">
+                <img th:src="@{/imgs/Logo_completo.png}" src="../static/imgs/Logo_completo.png" alt="Logo de la marca">
+            </a>
+        </div>
+        <div class="usuario">
+            <a th:href="@{/login}" href="/login"><img th:src="@{/imgs/user.png}" src="../static/imgs/user.png" alt="Usuario"></a>
+        </div>
+    </div>
+</header>
+<div class="contenido-flex estilo-nuevo">
+    <aside>
+        <form id="form-filtros" class="contenedor-filtros">
+            <h2>Filtrar Búsqueda</h2>
+
+            <div class="campo">
+                <label for="txt_productos">Nombre del producto</label>
+                <input type="text" name="nombre" id="txt_productos" maxlength="150">
+            </div>
+
+            <div class="campo">
+                <label for="txt_precio">Precio máximo</label>
+                <input type="number" name="precioMaximo" id="txt_precio" min="0" step="0.01">
+            </div>
+
+            <div class="contenedor-radio">
+                <h3>Ordenar por precio:</h3>
+                <label class="opcion-radio">
+                    <input type="radio" name="orden" value="Mayor" checked>
+                    <span class="custom-radio"></span>
+                    Mayor a menor
+                </label>
+                <label class="opcion-radio">
+                    <input type="radio" name="orden" value="Menor">
+                    <span class="custom-radio"></span>
+                    Menor a mayor
+                </label>
+            </div>
+
+            <button type="submit" class="btn-estilo btn-aplicar">Aplicar Filtros</button>
+        </form>
+    </aside>
+    <main class="main-index main-acceso">
+        <div class="top-contenedor">
+            <a th:href="@{/index}" href="/index"><img th:src="@{/imgs/back.png}" src="../static/imgs/back.png" alt="Volver"></a>
+            <h1>Catalogo de productos</h1>
+        </div>
+        <div id="aviso-catalogo"></div>
+        <div class="catalogo-wrap">
+            <table class="tabla-productos">
+                <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody id="tabla-catalogo-body">
+                <tr>
+                    <td colspan="3">Cargando catálogo...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+<footer>
+    <div class="logo-footer">
+        <img th:src="@{/imgs/svg/logoBlanco.svg}" src="../static/imgs/svg/logoBlanco.svg" alt="">
+        <p>Aplicaciones Web - Unidad 2</p>
+        <br>
+    </div>
+
+    <div class="contacto">
+        <h3>Contáctanos</h3>
+        <ul class="social-links">
+            <li><a href="https://www.whatsapp.com/"><img th:src="@{/imgs/whatsappLogo.svg}" src="../static/imgs/whatsappLogo.svg" alt="WhatsApp"></a></li>
+            <li><a href="https://www.instagram.com/"><img th:src="@{/imgs/instaLogo.svg}" src="../static/imgs/instaLogo.svg" alt="Instagram"></a>
+            </li>
+            <li><a href="https://www.facebook.com/"><img th:src="@{/imgs/facebookLogo.svg}" src="../static/imgs/facebookLogo.svg" alt="Facebook"></a></li>
+            <li><a href="https://mail.google.com/"><img th:src="@{/imgs/gmailLogo.svg}" src="../static/imgs/gmailLogo.svg" alt="Correo"></a></li>
+        </ul>
+
+    </div>
+
+    <div class="avisos">
+        <ul class="legal-links">
+            <li><a href="">Términos y condiciones</a></li>
+            <li><a href="">Aviso de privacidad</a></li>
+            <li><a href="">Políticas de cookies</a></li>
+        </ul>
+    </div>
+</footer>
+<script type="module" th:src="@{/js/paginas/catalogo.js}"></script>
+</body>
+</html>
