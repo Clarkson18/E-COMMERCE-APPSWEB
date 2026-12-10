@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Detalle del Producto</title>
+    <link rel="stylesheet" th:href="@{/styles/styles.css}" href="../static/styles/styles.css">
+</head>
+<body>
+<header>
+    <div class="div">
+        <div class="logo">
+            <a th:href="@{/index}" href="/index">
+                <img th:src="@{/imgs/Logo_completo.png}" src="../static/imgs/Logo_completo.png" alt="Logo de la marca">
+            </a>
+        </div>
+        <div class="usuario">
+            <a th:href="@{/login}" href="/login"><img th:src="@{/imgs/user.png}" src="../static/imgs/user.png" alt="Usuario"></a>
+        </div>
+    </div>
+</header>
+<main class="main-detalles main-acceso">
+    <div class="top-contenedor">
+        <a th:href="@{/catalogo}" href="/catalogo"><img th:src="@{/imgs/back.png}" src="../static/imgs/back.png" alt="Volver"></a>
+    </div>
+    <div id="aviso-detalle"></div>
+    <section class="producto-info-grid">
+
+        <div class="producto-galeria">
+            <img id="detalle-img" th:src="@{/imgs/Catalogo.png}" src="../static/imgs/Catalogo.png" alt="Producto" class="img-detalle">
+            <div id="detalle-rating" class="producto-rating">
+                Cargando calificación...
+            </div>
+        </div>
+
+        <div class="producto-datos">
+            <h1 id="detalle-titulo" class="producto-titulo">Cargando producto...</h1>
+
+            <div class="producto-split">
+                <div class="producto-descripcion">
+                    <p id="detalle-descripcion"></p>
+                </div>
+
+                <div class="producto-compra">
+                    <h2 id="detalle-precio" class="precio">$0.00</h2>
+                    <p id="detalle-disponibilidad" class="disponibilidad">Disponible</p>
+
+                    <div class="cantidad-box">
+                        <label for="cantidad">Cantidad:</label>
+                        <select id="cantidad" name="cantidad"></select>
+                    </div>
+
+                    <button id="btn-agregar-carrito" type="button" class="btn-accion btn-agregar">Agregar al Carrito</button>
+                    <button id="btn-comprar-ahora" type="button" class="btn-accion btn-comprar">Comprar</button>
+                    <a id="enlace-crear-resenia" th:href="@{/crearResenia}" href="/crearResenia" class="btn-estilo acciones-detalle-resenia">Escribir reseña</a>
+
+                    <p id="detalle-stock" class="stock">Stock: 0</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="opiniones-seccion">
+        <h2>Opiniones de Usuarios</h2>
+
+        <div id="lista-opiniones" class="lista-opiniones">
+            <div class="opinion-card">
+                <p>Cargando opiniones...</p>
+            </div>
+        </div>
+    </section>
+</main>
+<footer>
+    <div class="logo-footer">
+        <img th:src="@{/imgs/svg/logoBlanco.svg}" src="../static/imgs/svg/logoBlanco.svg" alt="">
+        <p>Aplicaciones Web - Unidad 2</p>
+        <br>
+    </div>
+    <div class="contacto">
+        <h3>Contáctanos</h3>
+        <ul class="social-links">
+            <li><a href="https://www.whatsapp.com/"><img th:src="@{/imgs/whatsappLogo.svg}" src="../static/imgs/whatsappLogo.svg" alt="WhatsApp"></a></li>
+            <li><a href="https://www.instagram.com/"><img th:src="@{/imgs/instaLogo.svg}" src="../static/imgs/instaLogo.svg" alt="Instagram"></a>
+            </li>
+            <li><a href="https://www.facebook.com/"><img th:src="@{/imgs/facebookLogo.svg}" src="../static/imgs/facebookLogo.svg" alt="Facebook"></a></li>
+            <li><a href="https://mail.google.com/"><img th:src="@{/imgs/gmailLogo.svg}" src="../static/imgs/gmailLogo.svg" alt="Correo"></a></li>
+        </ul>
+    </div>
+    <div class="avisos">
+        <ul class="legal-links">
+            <li><a href="">Términos y condiciones</a></li>
+            <li><a href="">Aviso de privacidad</a></li>
+            <li><a href="">Políticas de cookies</a></li>
+        </ul>
+    </div>
+</footer>
+<script type="module" th:src="@{/js/paginas/detalle-producto.js}"></script>
+</body>
+</html>
